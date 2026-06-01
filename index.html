@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎂</title>
+    <!-- นำเข้า Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- นำเข้า Google Fonts (Anuphan) เพื่อความสวยงามของภาษาไทย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- นำเข้า Canvas Confetti สำหรับเอฟเฟกต์กระดาษโปรย -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Anuphan', sans-serif;
+        }
+        /* เอฟเฟกต์การลอยขึ้นลงเบาๆ ของเค้ก */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 min-h-screen flex items-center justify-center p-4 selection:bg-pink-200">
+
+    <!-- การ์ดอวยพรหลัก -->
+    <div class="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl border border-white/50 p-8 max-w-md w-full text-center transform transition-all duration-500 hover:scale-[1.02]">
+        
+        <!-- ส่วนหัวข้อ/ไอคอน -->
+        <div class="relative max-w-max mx-auto mb-6">
+            <div class="text-6xl float-animation">🎂</div>
+            <span class="absolute -top-2 -right-2 text-2xl animate-ping text-pink-400">✨</span>
+        </div>
+
+        <!-- ชื่อนามสมมุติ หรือชื่อเจ้าของวันเกิด -->
+        <h1 class="text-3xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent mb-2">
+            Happy Birthday!
+        </h1>
+        <h2 class="text-xl font-semibold text-gray-700 mb-6">
+            สุขสันต์วันเกิดนะออมสินนนนนนนน 🎉
+        </h2>
+
+        <!-- กล่องข้อความอวยพร -->
+        <div class="bg-white/60 border border-pink-200 rounded-2xl p-5 mb-6 text-gray-600 space-y-3 shadow-inner text-left">
+            <p class="leading-relaxed">
+                ✨ ขอให้ปีนี้เป็นปีที่เต็มไปด้วยรอยยิ้ม ความสุข และความสำเร็จในทุกๆ สิ่งที่ตั้งใจไว้ครับ
+            </p>
+            <p class="leading-relaxed">
+                💖 ขอให้มีสุขภาพร่างกายที่แข็งแรง มีพลังบวกในทุกๆ วัน และรายล้อมไปด้วยผู้คนที่ดีนะ
+            </p>
+            <p class="leading-relaxed font-medium text-pink-500 text-center mt-4">
+                "Have a wonderful day and a great year ahead!"
+            </p>
+        </div>
+
+        <!-- ปุ่มกด Interactive เพื่อเล่นเอฟเฟกต์ -->
+        <button id="celebrateBtn" class="w-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-pink-500/20 transform active:scale-95 transition-all duration-150 flex items-center justify-center gap-2">
+            <span>🎁 กดรับคำอวยพรตรงนี้เลย!</span>
+        </button>
+
+    </div>
+
+    <!-- สคริปต์ควบคุมระบบ Confetti -->
+    <script>
+        const button = document.getElementById('celebrateBtn');
+
+        // ฟังก์ชันจุดพลุกระดาษ
+        function launchConfetti() {
+            // ยิงจากฝั่งซ้าย
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { x: 0.1, y: 0.6 }
+            });
+            // ยิงจากฝั่งขวา
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { x: 0.9, y: 0.6 }
+            });
+        }
+
+        // ยิงเอฟเฟกต์ทันทีที่เปิดหน้าเว็บขึ้นมาครั้งแรก
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(launchConfetti, 500);
+        });
+
+        // ยิงเอฟเฟกต์เมื่อกดปุ่ม
+        button.addEventListener('click', launchConfetti);
+    </script>
+</body>
+</html>
